@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="100%" height="100%" fill="none" role="img" aria-label="Ilustración pedagógica del verbo: expresa acciones como correr, comer y escribir">
+  <rect width="320" height="220" rx="16" fill="#F7F1E7"/>
+
+  <!-- Cartela pedagógica superior -->
+  <g transform="translate(16, 16)">
+    <rect width="110" height="24" rx="6" fill="#8F1721"/>
+    <text x="55" y="16" font-family="'Fraunces', serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">El Verbo</text>
+  </g>
+
+  <!-- Ligne de sol éditoriale -->
+  <line x1="20" y1="185" x2="300" y2="185" stroke="#292B2A" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- 1. ACCIÓN: CORRER (Silueta dinámica y estelas de velocidad) -->
+  <g id="correr" transform="translate(25, 60)">
+    <!-- Estelas de velocidad -->
+    <line x1="0" y1="50" x2="18" y2="50" stroke="#F4C542" stroke-width="3" stroke-linecap="round"/>
+    <line x1="5" y1="65" x2="22" y2="65" stroke="#D97952" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="2" y1="80" x2="16" y2="80" stroke="#8F1721" stroke-width="2" stroke-linecap="round"/>
+
+    <!-- Tête -->
+    <circle cx="56" cy="22" r="10" fill="#292B2A"/>
+    <!-- Torse penché en avant -->
+    <path d="M52 32 L40 60 L50 64 L62 36 Z" fill="#8F1721"/>
+    <!-- Bras en mouvement -->
+    <path d="M50 38 L32 46 L24 40" stroke="#292B2A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M54 38 L68 44 L78 38" stroke="#292B2A" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <!-- Jambes en course -->
+    <path d="M42 60 L24 78 L14 96" stroke="#292B2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <path d="M48 62 L64 74 L82 72" stroke="#292B2A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <!-- Chaussures de course jaunes -->
+    <rect x="8" y="94" width="14" height="6" rx="2" fill="#F4C542"/>
+    <rect x="78" y="70" width="14" height="6" rx="2" fill="#F4C542"/>
+
+    <!-- Étiquette CORRER -->
+    <rect x="24" y="105" width="52" height="18" rx="5" fill="#8F1721"/>
+    <text x="50" y="117" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="bold" fill="#FFFFFF" text-anchor="middle">correr</text>
+  </g>
+
+  <!-- 2. ACCIÓN: COMER (Manzana mordida y tenedor) -->
+  <g id="comer" transform="translate(130, 65)">
+    <!-- Tenedor -->
+    <g transform="translate(0, 10)">
+      <rect x="8" y="32" width="4" height="42" rx="2" fill="#292B2A"/>
+      <path d="M2 18 L2 30 C2 34 18 34 18 30 L18 18" stroke="#292B2A" stroke-width="2" fill="none"/>
+      <line x1="7" y1="18" x2="7" y2="30" stroke="#292B2A" stroke-width="1.8"/>
+      <line x1="13" y1="18" x2="13" y2="30" stroke="#292B2A" stroke-width="1.8"/>
+    </g>
+
+    <!-- Pomme rouge avec morsure et feuille verte -->
+    <g transform="translate(32, 10)">
+      <circle cx="28" cy="40" r="22" fill="#8F1721"/>
+      <circle cx="16" cy="40" r="20" fill="#D97952"/>
+      <!-- Morsure / bocado -->
+      <circle cx="48" cy="38" r="9" fill="#F7F1E7"/>
+      <!-- Tige -->
+      <path d="M22 18 Q25 10 28 8" stroke="#292B2A" stroke-width="2.5" fill="none"/>
+      <!-- Feuille verte -->
+      <path d="M28 8 Q38 4 36 14 Q28 14 28 8" fill="#2A6E53"/>
+    </g>
+
+    <!-- Étiquette COMER -->
+    <rect x="18" y="100" width="50" height="18" rx="5" fill="#D97952"/>
+    <text x="43" y="112" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="bold" fill="#FFFFFF" text-anchor="middle">comer</text>
+  </g>
+
+  <!-- 3. ACCIÓN: ESCRIBIR (Pluma / Bolígrafo y cuaderno con trazo fluido) -->
+  <g id="escribir" transform="translate(225, 60)">
+    <!-- Cahier / Feuille de papier -->
+    <rect x="15" y="24" width="55" height="66" rx="5" fill="#FFFFFF" stroke="#292B2A" stroke-width="2"/>
+    <!-- Lignes écrites -->
+    <line x1="24" y1="40" x2="58" y2="40" stroke="#E8DCC8" stroke-width="2" stroke-linecap="round"/>
+    <line x1="24" y1="52" x2="52" y2="52" stroke="#E8DCC8" stroke-width="2" stroke-linecap="round"/>
+    <line x1="24" y1="64" x2="60" y2="64" stroke="#E8DCC8" stroke-width="2" stroke-linecap="round"/>
+    
+    <!-- Trait manuscrit tracé en rouge -->
+    <path d="M24 76 Q34 70 42 76 T58 74" stroke="#8F1721" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+
+    <!-- Plume / Stylo incliné -->
+    <g transform="translate(54, 30) rotate(-35)">
+      <rect x="0" y="12" width="7" height="42" rx="2" fill="#F4C542" stroke="#292B2A" stroke-width="1.5"/>
+      <polygon points="0,54 7,54 3.5,64" fill="#8F1721"/>
+      <circle cx="3.5" cy="20" r="1.5" fill="#292B2A"/>
+    </g>
+
+    <!-- Étiquette ESCRIBIR -->
+    <rect x="18" y="105" width="52" height="18" rx="5" fill="#292B2A"/>
+    <text x="44" y="117" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="bold" fill="#F4C542" text-anchor="middle">escribir</text>
+  </g>
+
+  <!-- Légende récapitulative -->
+  <text x="160" y="202" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="bold" fill="#292B2A" text-anchor="middle">¿Qué hace el sujeto? → Acción, proceso o estado</text>
+</svg>

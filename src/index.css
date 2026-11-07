@@ -1,0 +1,40 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: #F7F1E7;
+    color: #292B2A;
+    @apply font-sans antialiased;
+  }
+  ::selection {
+    background-color: #8F1721;
+    color: #FFFFFF;
+  }
+  h1, h2, h3, h4 {
+    color: #292B2A;
+    @apply font-display tracking-tight;
+  }
+  :focus-visible { outline: 3px solid #D97952; outline-offset: 2px; border-radius: 6px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* Flashcards : animation de retournement */
+.flip { perspective: 1200px; }
+.flip-inner { position: relative; transform-style: preserve-3d; transition: transform 0.5s ease; }
+.flip-inner.volteada { transform: rotateY(180deg); }
+.flip-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.flip-back { transform: rotateY(180deg); }
+
+/* Impression A4 de la fiche « Resumen » */
+@media print {
+  @page { size: A4; margin: 10mm; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff; }
+}

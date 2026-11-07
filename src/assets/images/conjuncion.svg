@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="100%" height="100%" fill="none" role="img" aria-label="Ilustración pedagógica de la conjunción: une palabras y oraciones como y, o, pero">
+  <rect width="320" height="220" rx="16" fill="#F7F1E7"/>
+
+  <!-- Cartela pedagógica superior -->
+  <g transform="translate(16, 16)">
+    <rect width="140" height="24" rx="6" fill="#D97952"/>
+    <text x="70" y="16" font-family="'Fraunces', serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">La Conjunción</text>
+  </g>
+
+  <!-- Ligne de sol éditoriale -->
+  <line x1="20" y1="185" x2="300" y2="185" stroke="#292B2A" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- 1. ENLACE: PIEZAS DE PUZZLE CONECTORAS (Y / O) -->
+  <g id="piezas-puzzle" transform="translate(30, 60)">
+    <!-- Pièce de gauche: "sol" -->
+    <path d="M15 15 L55 15 C55 25 65 25 65 35 C65 45 55 45 55 55 L15 55 Z" fill="#F4C542" stroke="#292B2A" stroke-width="2"/>
+    <text x="32" y="38" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="bold" fill="#292B2A" text-anchor="middle">sol</text>
+
+    <!-- Connecteur central "Y" (La conjunción que une) -->
+    <g transform="translate(56, 18)">
+      <circle cx="20" cy="18" r="14" fill="#8F1721" stroke="#292B2A" stroke-width="2"/>
+      <text x="20" y="24" font-family="'Fraunces', serif" font-size="16" font-weight="extrabold" fill="#FFFFFF" text-anchor="middle">y</text>
+    </g>
+
+    <!-- Pièce de droite: "luna" -->
+    <path d="M95 15 C95 25 105 25 105 35 C105 45 95 45 95 55 L135 55 L135 15 Z" fill="#292B2A" stroke="#292B2A" stroke-width="2"/>
+    <text x="116" y="38" font-family="'Plus Jakarta Sans', sans-serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">luna</text>
+
+    <!-- Badge sous l'union -->
+    <rect x="25" y="70" width="100" height="18" rx="5" fill="#FFFFFF" stroke="#8F1721" stroke-width="1.5"/>
+    <text x="75" y="82" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="bold" fill="#8F1721" text-anchor="middle">copulativa: suma ideas</text>
+  </g>
+
+  <!-- 2. ALTERNATIVA Y ADVERSATIVA (O / PERO) -->
+  <g id="conectores-logicos" transform="translate(195, 60)">
+    <!-- Boîte "PERO" (puente de contraste) -->
+    <rect x="10" y="10" width="95" height="42" rx="8" fill="#FFFFFF" stroke="#292B2A" stroke-width="2"/>
+    <text x="57" y="26" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="bold" fill="#292B2A" text-anchor="middle">llueve · salgo</text>
+    
+    <!-- Sceau "PERO" -->
+    <rect x="30" y="30" width="55" height="18" rx="4" fill="#D97952"/>
+    <text x="57" y="43" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="extrabold" fill="#FFFFFF" text-anchor="middle">pero</text>
+
+    <!-- Boutons d'alternative O / NI -->
+    <g transform="translate(10, 68)">
+      <rect x="0" y="0" width="44" height="20" rx="5" fill="#292B2A"/>
+      <text x="22" y="14" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="extrabold" fill="#F4C542" text-anchor="middle">o / u</text>
+
+      <rect x="52" y="0" width="44" height="20" rx="5" fill="#8F1721"/>
+      <text x="74" y="14" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="extrabold" fill="#FFFFFF" text-anchor="middle">ni / que</text>
+    </g>
+  </g>
+
+  <!-- Légende récapitulative -->
+  <text x="160" y="202" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="bold" fill="#292B2A" text-anchor="middle">Eslabón lingüístico que enlaza palabras u oraciones completas</text>
+</svg>

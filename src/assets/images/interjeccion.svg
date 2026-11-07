@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="100%" height="100%" fill="none" role="img" aria-label="Ilustración pedagógica de la interjección: expresa emociones vivas y reacciones como ¡hola!, ¡bravo! y ¡ay!">
+  <rect width="320" height="220" rx="16" fill="#F7F1E7"/>
+
+  <!-- Cartela pedagógica superior -->
+  <g transform="translate(16, 16)">
+    <rect width="145" height="24" rx="6" fill="#8F1721"/>
+    <text x="72" y="16" font-family="'Fraunces', serif" font-size="12" font-weight="bold" fill="#FFFFFF" text-anchor="middle">La Interjección</text>
+  </g>
+
+  <!-- Ligne de sol éditoriale -->
+  <line x1="20" y1="185" x2="300" y2="185" stroke="#292B2A" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- 1. EXPLOSIÓN DE EMOCIÓN: ¡BRAVO! y ¡OLÉ! (Bulle explosive BD) -->
+  <g id="explosion-emocion" transform="translate(40, 50)">
+    <!-- Étoile d'impact émotionnel jaune -->
+    <polygon points="65,10 82,35 115,25 105,55 130,75 98,85 102,118 72,102 50,122 45,92 15,90 35,65 18,38 48,42" fill="#F4C542" stroke="#292B2A" stroke-width="2.5"/>
+    
+    <!-- Cœur central blanc de réaction -->
+    <circle cx="70" cy="65" r="32" fill="#FFFFFF" stroke="#8F1721" stroke-width="2"/>
+    
+    <!-- Texte percutant "¡Bravo!" -->
+    <text x="70" y="70" font-family="'Fraunces', serif" font-size="16" font-weight="extrabold" fill="#8F1721" text-anchor="middle">¡Bravo!</text>
+
+    <!-- Étincelles de joie -->
+    <circle cx="15" cy="20" r="3" fill="#D97952"/>
+    <circle cx="125" cy="18" r="4" fill="#8F1721"/>
+    <circle cx="120" cy="115" r="3" fill="#F4C542"/>
+  </g>
+
+  <!-- 2. REACCIONES Y SALUDOS: ¡HOLA! y ¡AY! -->
+  <g id="reacciones" transform="translate(185, 55)">
+    <!-- Bulle de salutation: "¡Hola!" -->
+    <g transform="translate(0, 0)">
+      <path d="M10 10 C10 0 90 0 90 10 L90 35 C90 45 40 45 35 52 L32 45 L10 45 Z" fill="#8F1721"/>
+      <text x="50" y="28" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="extrabold" fill="#FFFFFF" text-anchor="middle">¡Hola!</text>
+    </g>
+
+    <!-- Bulle de surprise ou douleur: "¡Ay!" -->
+    <g transform="translate(25, 60)">
+      <path d="M10 10 C10 0 75 0 75 10 L75 32 C75 42 35 42 30 48 L28 42 L10 42 Z" fill="#D97952"/>
+      <text x="42" y="26" font-family="'Plus Jakarta Sans', sans-serif" font-size="13" font-weight="extrabold" fill="#FFFFFF" text-anchor="middle">¡Ay!</text>
+    </g>
+
+    <!-- Badge ¡Olé! -->
+    <rect x="0" y="98" width="50" height="20" rx="6" fill="#292B2A"/>
+    <text x="25" y="112" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="extrabold" fill="#F4C542" text-anchor="middle">¡Olé!</text>
+  </g>
+
+  <!-- Légende récapitulative -->
+  <text x="160" y="202" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="bold" fill="#292B2A" text-anchor="middle">Siempre entre signos de exclamación ¡ ! para expresar sentimientos súbitos</text>
+</svg>

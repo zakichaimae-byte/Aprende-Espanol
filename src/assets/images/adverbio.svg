@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 220" width="100%" height="100%" fill="none" role="img" aria-label="Ilustración pedagógica del adverbio: precisa circunstancias de modo o manera, tiempo y lugar">
+  <rect width="320" height="220" rx="16" fill="#F7F1E7"/>
+
+  <!-- Cartela pedagógica superior -->
+  <g transform="translate(16, 16)">
+    <rect width="125" height="24" rx="6" fill="#292B2A"/>
+    <text x="62" y="16" font-family="'Fraunces', serif" font-size="12" font-weight="bold" fill="#F4C542" text-anchor="middle">El Adverbio</text>
+  </g>
+
+  <!-- Ligne de sol éditoriale -->
+  <line x1="20" y1="185" x2="300" y2="185" stroke="#292B2A" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- 1. MANERA / MODO (¿Cómo?): Velocímetro y rapidez -->
+  <g id="manera" transform="translate(25, 60)">
+    <!-- Cadran de jauge -->
+    <path d="M15 75 A 40 40 0 0 1 75 75" stroke="#292B2A" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <!-- Zone rapide rouge -->
+    <path d="M50 40 A 40 40 0 0 1 75 75" stroke="#8F1721" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+    <!-- Aiguille orientée vers le max -->
+    <line x1="45" y1="75" x2="68" y2="48" stroke="#8F1721" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="45" cy="75" r="5" fill="#292B2A"/>
+    
+    <!-- Trait de vent / rapidité -->
+    <path d="M72 35 Q82 32 88 38" stroke="#D97952" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <path d="M76 45 Q88 43 92 50" stroke="#D97952" stroke-width="2" fill="none" stroke-linecap="round"/>
+
+    <!-- Étiquette question & exemple -->
+    <rect x="10" y="88" width="70" height="18" rx="5" fill="#8F1721"/>
+    <text x="45" y="100" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="bold" fill="#FFFFFF" text-anchor="middle">¿CÓMO? modo</text>
+    <text x="45" y="120" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="bold" fill="#292B2A" text-anchor="middle">rápidamente</text>
+  </g>
+
+  <!-- 2. TIEMPO (¿Cuándo?): Reloj y arena del tiempo -->
+  <g id="tiempo" transform="translate(125, 55)">
+    <!-- Cadran de montre classique -->
+    <circle cx="45" cy="45" r="32" fill="#FFFFFF" stroke="#292B2A" stroke-width="2.5"/>
+    <!-- Marques horaires -->
+    <circle cx="45" cy="20" r="2" fill="#8F1721"/>
+    <circle cx="70" cy="45" r="2" fill="#292B2A"/>
+    <circle cx="45" cy="70" r="2" fill="#292B2A"/>
+    <circle cx="20" cy="45" r="2" fill="#292B2A"/>
+    <!-- Aiguilles marquant l'heure -->
+    <line x1="45" y1="45" x2="45" y2="28" stroke="#292B2A" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="45" y1="45" x2="60" y2="45" stroke="#D97952" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="45" cy="45" r="3.5" fill="#F4C542"/>
+    <!-- Anneau supérieur de montre à gousset -->
+    <path d="M40 13 C40 8 50 8 50 13" stroke="#292B2A" stroke-width="2" fill="none"/>
+
+    <!-- Étiquette question & exemple -->
+    <rect x="10" y="93" width="70" height="18" rx="5" fill="#D97952"/>
+    <text x="45" y="105" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="bold" fill="#FFFFFF" text-anchor="middle">¿CUÁNDO? tiempo</text>
+    <text x="45" y="125" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="bold" fill="#292B2A" text-anchor="middle">hoy · siempre</text>
+  </g>
+
+  <!-- 3. LUGAR (¿Dónde?): Pin de ubicación geográfica y compás -->
+  <g id="lugar" transform="translate(225, 55)">
+    <!-- Pin de géolocalisation ibérique -->
+    <g transform="translate(15, 0)">
+      <path d="M30 15 C18 15 10 24 10 35 C10 48 30 72 30 72 C30 72 50 48 50 35 C50 24 42 15 30 15 Z" fill="#8F1721" stroke="#292B2A" stroke-width="2"/>
+      <circle cx="30" cy="34" r="8" fill="#F4C542"/>
+      <circle cx="30" cy="34" r="4" fill="#FFFFFF"/>
+    </g>
+    <!-- Ombre au sol du pin -->
+    <ellipse cx="45" cy="74" rx="16" ry="4" fill="#292B2A" fill-opacity="0.2"/>
+
+    <!-- Étiquette question & exemple -->
+    <rect x="10" y="93" width="70" height="18" rx="5" fill="#292B2A"/>
+    <text x="45" y="105" font-family="'Plus Jakarta Sans', sans-serif" font-size="9" font-weight="bold" fill="#F4C542" text-anchor="middle">¿DÓNDE? lugar</text>
+    <text x="45" y="125" font-family="'Plus Jakarta Sans', sans-serif" font-size="10" font-weight="bold" fill="#292B2A" text-anchor="middle">aquí · lejos</text>
+  </g>
+
+  <!-- Légende récapitulative -->
+  <text x="160" y="202" font-family="'Plus Jakarta Sans', sans-serif" font-size="11" font-weight="bold" fill="#292B2A" text-anchor="middle">Modifica al verbo, al adjetivo o a otro adverbio</text>
+</svg>
