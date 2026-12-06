@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { ArrowLeft, RotateCcw, Gamepad2, Award } from 'lucide-react'
+import { ArrowLeft, RotateCcw, Gamepad2, Award, Sparkles } from 'lucide-react'
 import { JUEGOS } from '../data/juegos.js'
 import { getIcono } from '../utils/iconos.js'
 import { useProgreso } from '../hooks/useProgreso.js'
@@ -8,12 +8,18 @@ import WordHunter from '../components/juegos/WordHunter.jsx'
 import MemoryCards from '../components/juegos/MemoryCards.jsx'
 import SentenceBuilder from '../components/juegos/SentenceBuilder.jsx'
 import Reto60 from '../components/juegos/Reto60.jsx'
+import VocabularyChallenge from '../components/juegos/VocabularyChallenge.jsx'
+import TourismChallenge from '../components/juegos/TourismChallenge.jsx'
+import DailyChallenge from '../components/juegos/DailyChallenge.jsx'
 
 const COMPONENTES = {
   wordhunter: WordHunter,
   memory: MemoryCards,
   builder: SentenceBuilder,
   reto: Reto60,
+  vocabulary: VocabularyChallenge,
+  tourism: TourismChallenge,
+  daily: DailyChallenge,
 }
 
 export default function Juegos() {
@@ -49,13 +55,26 @@ export default function Juegos() {
           <span>Todos los juegos</span>
         </button>
 
-        <div className="mt-4 border-b border-charbon/10 pb-4">
-          <h1 className="font-display text-3xl font-extrabold text-charbon sm:text-4xl">
-            {activo.titulo}
-          </h1>
-          <p className="mt-3 rounded-2xl border border-charbon/10 bg-white p-4 text-sm leading-relaxed text-charbon/80 shadow-sm">
-            <strong className="text-charbon font-bold">Reglas:</strong> {activo.reglas}
-          </p>
+        <div className="mt-4 border-b border-charbon/10 pb-5">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+            {activo.imagen && (
+              <div className="aspect-square w-24 sm:w-28 shrink-0 flex items-center justify-center rounded-2xl border border-charbon/15 bg-crema/70 p-2 shadow-sm">
+                <img
+                  src={activo.imagen}
+                  alt={activo.altImagen || activo.titulo}
+                  className="h-full w-full rounded-xl object-contain"
+                />
+              </div>
+            )}
+            <div className="min-w-0 flex-1">
+              <h1 className="font-display text-3xl font-extrabold text-charbon sm:text-4xl">
+                {activo.titulo}
+              </h1>
+              <p className="mt-3 rounded-2xl border border-charbon/10 bg-white p-4 text-sm leading-relaxed text-charbon/80 shadow-sm">
+                <strong className="text-charbon font-bold">Reglas:</strong> {activo.reglas}
+              </p>
+            </div>
+          </div>
         </div>
 
         <div className="mt-8">
@@ -107,7 +126,7 @@ export default function Juegos() {
   const totalEstrellas = JUEGOS.reduce((s, j) => s + (juego(j.id)?.estrellas ?? 0), 0)
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6">
+    <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
       {/* En-tête */}
       <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6 border-b border-charbon/10 pb-8">
         <div>
@@ -136,8 +155,8 @@ export default function Juegos() {
         </div>
       </div>
 
-      {/* Grille des 4 jeux */}
-      <div className="mt-10 grid gap-6 sm:grid-cols-2">
+      {/* Grille des 7 jeux */}
+      <div className="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {JUEGOS.map((j) => {
           const Icono = getIcono(j.icono)
           const r = juego(j.id)
@@ -149,14 +168,33 @@ export default function Juegos() {
                 setRonda((n) => n + 1)
                 setActivo(j)
               }}
-              className="group flex flex-col justify-between rounded-2xl border border-charbon/10 bg-white p-6 text-left shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-rojo/30 hover:shadow-editorial"
+              className="group flex flex-col justify-between rounded-2xl border border-charbon/15 bg-white p-5 text-left shadow-editorial transition-all duration-200 hover:-translate-y-1 hover:border-rojo/35 hover:shadow-elevada"
             >
               <div>
-                <div className="flex items-center justify-between">
-                  <span className="grid h-12 w-12 place-items-center rounded-xl bg-crema text-rojo transition-all duration-200 group-hover:bg-rojo group-hover:text-white group-hover:shadow-calida">
-                    <Icono size={22} aria-hidden="true" />
+                {/* Cadre d'illustration 1:1 complet sans recadrage */}
+                {j.imagen && (
+                  <div className="mb-4 aspect-square w-full flex items-center justify-center rounded-xl border border-charbon/15 bg-crema/75 p-2.5 shadow-suave">
+                    <img
+                      src={j.imagen}
+                      alt={j.altImagen || j.titulo}
+                      className="h-full w-full rounded-lg object-contain"
+                      loading="lazy"
+                    />
+                  </div>
+                )}
+
+                <div className="flex items-center justify-between gap-2">
+                  <span className="grid h-10 w-10 place-items-center rounded-xl bg-crema text-rojo transition-all duration-200 group-hover:bg-rojo group-hover:text-white group-hover:shadow-calida">
+                    <Icono size={20} aria-hidden="true" />
                   </span>
-                  <Estrellas n={r?.estrellas ?? 0} size={18} />
+                  <div className="flex items-center gap-2">
+                    {j.esNuevo && (
+                      <span className="inline-flex items-center gap-1 rounded-full bg-amarillo px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-charbon">
+                        <Sparkles size={10} />Nuevo
+                      </span>
+                    )}
+                    <Estrellas n={r?.estrellas ?? 0} size={18} />
+                  </div>
                 </div>
 
                 <h2 className="mt-4 font-display text-xl font-bold text-charbon transition-colors group-hover:text-rojo">
@@ -167,7 +205,7 @@ export default function Juegos() {
                 </p>
               </div>
 
-              <div className="mt-6 border-t border-charbon/10 pt-4 flex items-center justify-between text-xs">
+              <div className="mt-5 border-t border-charbon/10 pt-4 flex items-center justify-between text-xs">
                 <span className="font-bold text-charbon/70">
                   {r ? `Mejor: ${r.mejor} puntos` : 'Sin jugar'}
                 </span>

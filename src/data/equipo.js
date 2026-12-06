@@ -1,4 +1,26 @@
-// Datos del equipo universitario y referencias académicas.
+// Datos de la creadora, del equipo universitario y referencias académicas.
+
+const BASE = import.meta.env.BASE_URL || '/'
+const imgNosotros = (archivo) => (archivo ? `${BASE}images/nosotros/${encodeURIComponent(archivo)}` : null)
+
+export const CREADORA = {
+  nombre: 'Chaimae Zaki',
+  rol: 'Fundadora y desarrolladora de Aprende Español',
+  formacion: [
+    'FST Tánger · Ingeniería del Desarrollo de Aplicaciones Informáticas',
+    'ISITT Tánger · Máster en Ingeniería de Datos e Inteligencia Turística',
+  ],
+  archivoImagen: 'chaimae zaki.jfif',
+  foto: imgNosotros('chaimae zaki.jfif'),
+  altFoto: 'Foto de Chaimae Zaki, fundadora y desarrolladora de Aprende Español',
+  parrafos: [
+    'Soy Chaimae Zaki, graduada en Ciencias y Técnicas, con especialización en Ingeniería del Desarrollo de Aplicaciones Informáticas por la Facultad de Ciencias y Técnicas de Tánger (FST).',
+    'Actualmente, curso un máster en Ingeniería de Datos e Inteligencia Turística en el Instituto Superior Internacional de Turismo de Tánger (ISITT).',
+    'Mi formación en informática y mi interés por la tecnología, los idiomas y el turismo me han motivado a participar en la creación de Aprende Español.',
+    'A través de este proyecto, busco combinar mis conocimientos tecnológicos con la innovación educativa para ofrecer una experiencia de aprendizaje interactiva, accesible y atractiva.',
+    'Creo que la tecnología puede convertirse en una herramienta poderosa para facilitar el aprendizaje de idiomas y acercar a las personas a nuevas culturas.',
+  ],
+}
 
 export const EQUIPO = [
   {

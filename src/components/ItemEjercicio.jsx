@@ -1,8 +1,10 @@
-import { useState } from 'react'
+import { useMemo, useState } from 'react'
 import { Check, X } from 'lucide-react'
 import { nombreCorto } from '../data/clases.js'
 
-// Los tres formatos de ejercicio. Cada uno llama a onResponder(ok) una sola vez.
+const mezclar = (arr) => [...arr].sort(() => Math.random() - 0.5)
+
+// Formatos de ejercicio. Cada uno llama a onResponder(ok) una sola vez.
 export function Opciones({ item, onResponder, bloqueado }) {
   const [elegida, setElegida] = useState(null)
   const elegir = (idx) => {
@@ -136,11 +138,77 @@ export function Asignar({ item, onResponder, bloqueado }) {
   )
 }
 
+export function Asociar({ item, onResponder, bloqueado }) {
+  const [resp, setResp] = useState({})
+  const opcionesFr = useMemo(() => mezclar(item.pares.map((p) => p.fr)), [item])
+  const completo = item.pares.every((_, n) => resp[n])
+  const comprobar = () => onResponder(item.pares.every((p, n) => resp[n] === p.fr))
+
+  return (
+    <div className="mt-5">
+      <ul className="grid gap-3">
+        {item.pares.map((p, n) => {
+          const ok = bloqueado && resp[n] === p.fr
+          const ko = bloqueado && resp[n] !== p.fr
+          return (
+            <li
+              key={p.es}
+              className={`flex flex-wrap items-center justify-between gap-3 rounded-xl border-2 px-4 py-3 shadow-sm ${
+                ok
+                  ? 'border-oliva bg-oliva/10 text-oliva'
+                  : ko
+                  ? 'border-rojo bg-rojo/10 text-rojo'
+                  : 'border-charbon/15 bg-white text-charbon'
+              }`}
+            >
+              <span className="font-display text-lg font-bold">{p.es}</span>
+              {bloqueado ? (
+                <span className="flex items-center gap-1.5 text-sm font-bold">
+                  {ok ? <Check size={16} /> : <X size={16} />}
+                  <span>{p.fr}</span>
+                </span>
+              ) : (
+                <select
+                  aria-label={`Traducción de «${p.es}»`}
+                  value={resp[n] ?? ''}
+                  onChange={(e) => setResp({ ...resp, [n]: e.target.value })}
+                  className="rounded-lg border border-charbon/20 bg-crema/60 px-3 py-1.5 text-sm font-semibold text-charbon"
+                >
+                  <option value="" disabled>Elige traducción…</option>
+                  {opcionesFr.map((fr) => (
+                    <option key={fr} value={fr}>
+                      {fr}
+                    </option>
+                  ))}
+                </select>
+              )}
+            </li>
+          )
+        })}
+      </ul>
+      {!bloqueado && (
+        <button
+          type="button"
+          disabled={!completo}
+          onClick={comprobar}
+          className="mt-5 inline-flex items-center gap-2 rounded-xl bg-rojo px-6 py-3 font-bold text-white shadow-calida transition-all hover:bg-[#72111A] disabled:opacity-40"
+        >
+          Comprobar
+        </button>
+      )}
+    </div>
+  )
+}
+
 export const RENDER = {
   qcm: Opciones,
   completar: Opciones,
   corregir: Opciones,
+  conjugacion: Opciones,
+  vocabulario: Opciones,
+  comprension: Opciones,
   identificacion: Tokens,
   clasificacion: Asignar,
   analisis: Asignar,
+  asociacion: Asociar,
 }

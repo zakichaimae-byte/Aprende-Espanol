@@ -1,13 +1,5 @@
-import { ExternalLink, Users, BookOpen, GraduationCap, Heart, ShieldCheck, Sparkles } from 'lucide-react'
-import { EQUIPO, REFERENCIAS } from '../data/equipo.js'
-
-const iniciales = (n) =>
-  n
-    .split(' ')
-    .map((p) => p[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase()
+import { ExternalLink, BookOpen, GraduationCap, ShieldCheck, Sparkles, UserCheck } from 'lucide-react'
+import { CREADORA, REFERENCIAS } from '../data/equipo.js'
 
 export default function SobreNosotros() {
   return (
@@ -59,47 +51,58 @@ export default function SobreNosotros() {
         </div>
       </div>
 
-      {/* L'équipe du projet */}
-      <div className="mt-14 border-t border-charbon/10 pt-8">
+      {/* La creadora del proyecto */}
+      <section className="mt-14 border-t border-charbon/10 pt-8" aria-labelledby="titulo-creadora">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-terracotta">
-          <Users size={14} />
-          <span>Equipo del proyecto</span>
+          <UserCheck size={14} aria-hidden="true" />
+          <span>La creadora del proyecto</span>
         </div>
-        <h2 className="mt-2 font-display text-2xl font-bold text-charbon sm:text-3xl">
-          El equipo
+        <h2 id="titulo-creadora" className="mt-2 font-display text-2xl font-bold text-charbon sm:text-3xl">
+          La creadora del proyecto
         </h2>
-        <p className="mt-1 text-sm text-charbon/70">
-          Tres miradas complementarias unidas por el amor al idioma español y la tecnología educativa.
-        </p>
 
-        <ul className="mt-6 grid gap-6 sm:grid-cols-3">
-          {EQUIPO.map((m) => (
-            <li
-              key={m.nombre}
-              className="flex flex-col items-center rounded-2xl border border-charbon/10 bg-white p-6 text-center shadow-sm transition-all hover:border-terracotta/30 hover:shadow-editorial"
-            >
-              {m.foto ? (
+        <div className="mt-6 grid gap-8 rounded-2xl border border-charbon/10 bg-white p-6 shadow-sm sm:p-8 md:grid-cols-[240px_1fr] md:items-start">
+          {CREADORA.foto && (
+            <figure className="mx-auto w-full max-w-[240px] overflow-hidden rounded-2xl border border-charbon/15 bg-crema/75 p-2 shadow-sm">
+              <div className="aspect-[747/844] w-full overflow-hidden rounded-xl bg-crema/50">
                 <img
-                  src={m.foto}
-                  alt={`Foto de ${m.nombre}`}
-                  className="h-24 w-24 rounded-full object-cover ring-4 ring-crema shadow-sm"
+                  src={CREADORA.foto}
+                  alt={CREADORA.altFoto}
+                  className="h-full w-full object-contain"
+                  loading="lazy"
+                  decoding="async"
                 />
-              ) : (
+              </div>
+            </figure>
+          )}
+
+          <div>
+            <h3 className="font-display text-2xl font-extrabold text-charbon sm:text-3xl">
+              {CREADORA.nombre}
+            </h3>
+            <p className="mt-1 text-xs font-bold uppercase tracking-wider text-rojo sm:text-sm">
+              {CREADORA.rol}
+            </p>
+
+            <div className="mt-3 flex flex-wrap gap-2">
+              {CREADORA.formacion.map((item) => (
                 <span
-                  className="grid h-24 w-24 place-items-center rounded-full bg-gradient-to-br from-rojo to-[#6B1119] font-display text-3xl font-extrabold text-amarillo shadow-calida"
-                  aria-hidden="true"
+                  key={item}
+                  className="rounded-full border border-charbon/10 bg-crema px-3 py-1 text-xs font-semibold text-terracotta"
                 >
-                  {iniciales(m.nombre)}
+                  {item}
                 </span>
-              )}
-              <h3 className="mt-5 font-display text-xl font-bold text-charbon">{m.nombre}</h3>
-              <p className="mt-1 text-xs font-bold uppercase tracking-wider text-rojo">{m.rol}</p>
-              <p className="mt-2 text-xs font-medium text-terracotta">{m.especialidad}</p>
-              {m.bio && <p className="mt-2 text-xs leading-relaxed text-charbon/70">{m.bio}</p>}
-            </li>
-          ))}
-        </ul>
-      </div>
+              ))}
+            </div>
+
+            <div className="mt-5 space-y-3 text-sm leading-relaxed text-charbon/85 sm:text-base">
+              {CREADORA.parrafos.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Sources et références académiques */}
       <div className="mt-14 border-t border-charbon/10 pt-8">

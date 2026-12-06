@@ -20,10 +20,10 @@ export function useAudio() {
   const [textoActivo, setTextoActivo] = useState(null)
   const [pausado, setPausado] = useState(false)
   const [vozEspañola, setVozEspañola] = useState(null)
+  const [vocesEs, setVocesEs] = useState([])
   const [soportaAudio, setSoportaAudio] = useState(true)
   const utteranceRef = useRef(null)
 
-  // Vérifier la présence de SpeechSynthesis et sélectionner la voix es-ES
   useEffect(() => {
     if (typeof window === 'undefined' || !('speechSynthesis' in window)) {
       setSoportaAudio(false)
@@ -37,14 +37,13 @@ export function useAudio() {
         const voces = window.speechSynthesis.getVoices()
         if (!voces || voces.length === 0) return
 
-        // 1. Priorité absolue : voix es-ES (Espagne métropolitaine)
-        const esES = voces.find(
-          (v) => v.lang === 'es-ES' || v.lang === 'es_ES' || (v.lang.startsWith('es') && v.name.includes('Spain'))
+        const listaEs = voces.filter((v) => v.lang && v.lang.toLowerCase().startsWith('es'))
+        setVocesEs(listaEs)
+
+        const esES = listaEs.find(
+          (v) => v.lang === 'es-ES' || v.lang === 'es_ES' || v.name.includes('Spain')
         )
-        // 2. Variante espagnole (Mexique, Colombie, Argentine, etc.)
-        const cualquierEs = voces.find((v) => v.lang && v.lang.toLowerCase().startsWith('es'))
-        
-        setVozEspañola(esES || cualquierEs || null)
+        setVozEspañola(esES || listaEs[0] || null)
       } catch {
         // Mode silencieux si l'API est restreinte
       }
@@ -98,10 +97,9 @@ export function useAudio() {
   }, [])
 
   const pronunciar = useCallback(
-    (texto) => {
+    (texto, lang = 'es-ES') => {
       if (typeof window === 'undefined' || !('speechSynthesis' in window) || !texto) return
 
-      // Garder les caractères accentués espagnols essentiels (á, é, í, ó, ú, ñ, ü)
       const textoLimpio = String(texto).trim()
       if (!textoLimpio) return
 
@@ -109,9 +107,15 @@ export function useAudio() {
 
       try {
         const u = new SpeechSynthesisUtterance(textoLimpio)
-        u.lang = 'es-ES'
+        u.lang = lang
         u.rate = velocidad
-        if (vozEspañola) {
+
+        const vozRegional = vocesEs.find(
+          (v) => v.lang.toLowerCase().replace('_', '-') === lang.toLowerCase()
+        )
+        if (vozRegional) {
+          u.voice = vozRegional
+        } else if (vozEspañola) {
           u.voice = vozEspañola
         }
 
@@ -132,11 +136,11 @@ export function useAudio() {
 
         utteranceRef.current = u
         window.speechSynthesis.speak(u)
-      } catch (err) {
+      } catch {
         setTextoActivo(null)
       }
     },
-    [velocidad, vozEspañola, detener]
+    [velocidad, vozEspañola, vocesEs, detener]
   )
 
   const estaReproduciendo = useCallback(

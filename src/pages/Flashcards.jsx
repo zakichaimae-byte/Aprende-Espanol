@@ -39,7 +39,7 @@ export default function Flashcards() {
     }
   })
 
-  const { pronunciar, detener, estaReproduciendo, velocidad, cambiarVelocidad, VELOCIDADES } = useAudio()
+  const { pronunciar, estaReproduciendo, velocidad, cambiarVelocidad, VELOCIDADES } = useAudio()
 
   const guardarDominadas = (nuevoSet) => {
     setDominadas(nuevoSet)
@@ -233,16 +233,24 @@ export default function Flashcards() {
           <div className={`flip-inner h-96 ${volteada ? 'volteada' : ''}`}>
             {/* ANVERSO (RECTO) */}
             <div
+              role="button"
               onClick={() => setVolteada(true)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault()
+                  setVolteada(true)
+                }
+              }}
               aria-hidden={volteada}
-              className="flip-face cursor-pointer flex flex-col justify-between overflow-hidden rounded-3xl border border-charbon/10 bg-white p-6 text-center shadow-editorial transition-all hover:border-rojo/30 sm:p-8"
+              tabIndex={volteada ? -1 : 0}
+              className="flip-face flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border border-charbon/10 bg-white p-6 text-center shadow-editorial transition-all hover:border-rojo/30 sm:p-8"
             >
               <div className="flex items-center justify-between w-full">
                 <span className="rounded-full bg-crema px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-terracotta ring-1 ring-charbon/10">
                   {t.pista}
                 </span>
 
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2" onClick={(e) => e.stopPropagation()}>
                   {esDominada && (
                     <span className="inline-flex items-center gap-1 rounded-full bg-oliva/10 px-2 py-0.5 text-xs font-bold text-oliva">
                       <CheckCircle2 size={12} /> Dominada
@@ -251,7 +259,6 @@ export default function Flashcards() {
                   <AudioButton
                     texto={t.frente}
                     pronunciar={pronunciar}
-                    detener={detener}
                     estaReproduciendo={estaReproduciendo}
                   />
                 </div>
@@ -260,8 +267,8 @@ export default function Flashcards() {
               {/* Contenu central illustré */}
               <div className="my-auto py-2 flex flex-col items-center">
                 {Ilustracion && (
-                  <div className="h-20 w-32 mb-3 opacity-90 transition-transform duration-300 hover:scale-105">
-                    <Ilustracion />
+                  <div className="mb-3 h-28 w-28 sm:h-32 sm:w-32 flex items-center justify-center rounded-2xl border border-charbon/15 bg-crema/75 p-1.5 shadow-sm">
+                    <Ilustracion className="h-full w-full rounded-xl object-contain" />
                   </div>
                 )}
                 <span className="font-display text-3xl font-extrabold text-charbon sm:text-4xl max-w-md">
@@ -288,7 +295,6 @@ export default function Flashcards() {
                 <AudioButton
                   texto={t.dorso}
                   pronunciar={pronunciar}
-                  detener={detener}
                   estaReproduciendo={estaReproduciendo}
                   variant="chip"
                   label="Escuchar"
@@ -309,6 +315,8 @@ export default function Flashcards() {
                           ev.stopPropagation()
                           pronunciar(e)
                         }}
+                        role="button"
+                        tabIndex={0}
                         title={`Escuchar ${e}`}
                         className="cursor-pointer rounded-lg bg-amarillo px-3 py-1 font-display text-xs font-bold text-charbon shadow-sm hover:scale-105 transition-transform"
                       >

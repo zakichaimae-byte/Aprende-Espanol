@@ -1,11 +1,18 @@
-// Ejercicios organizados en tres niveles: básico, intermedio y avanzado.
+// Ejercicios organizados por competencia y en tres niveles: básico, intermedio y avanzado.
+const BASE = import.meta.env.BASE_URL || '/'
+const imgEjercicio = (archivo) => (archivo ? `${BASE}images/Ejercicios/${encodeURIComponent(archivo)}` : null)
+
 export const TIPOS_EJERCICIO = [
-  { id: 'qcm', titulo: 'Opción múltiple', descripcion: 'Elige la clase de palabra o la respuesta correcta.', icono: 'ListChecks' },
-  { id: 'identificacion', titulo: 'Identifica la palabra', descripcion: 'Toca la clase de palabra pedida dentro de la frase.', icono: 'Search' },
-  { id: 'clasificacion', titulo: 'Clasifica las palabras', descripcion: 'Asigna cada término a su categoría gramatical.', icono: 'FolderTree' },
-  { id: 'completar', titulo: 'Completa la frase', descripcion: 'Selecciona la forma gramatical adecuada para rellenar el hueco.', icono: 'TextCursorInput' },
-  { id: 'corregir', titulo: 'Corrige el error', descripcion: 'Detecta la opción correctamente escrita según las normas de la RAE.', icono: 'Wrench' },
-  { id: 'analisis', titulo: 'Analiza la frase', descripcion: 'Determina con precisión la categoría de cada palabra en contexto.', icono: 'Microscope' },
+  { id: 'qcm', competencia: 'Gramática', titulo: 'Opción múltiple', descripcion: 'Elige la clase de palabra o la respuesta correcta.', icono: 'ListChecks', archivoImagen: 'Opción múltiple.avif', imagen: imgEjercicio('Opción múltiple.avif') },
+  { id: 'identificacion', competencia: 'Gramática', titulo: 'Identifica la palabra', descripcion: 'Toca la clase de palabra pedida dentro de la frase.', icono: 'Search', archivoImagen: 'Identifica la palabra.webp', imagen: imgEjercicio('Identifica la palabra.webp') },
+  { id: 'clasificacion', competencia: 'Gramática', titulo: 'Clasifica las palabras', descripcion: 'Asigna cada término a su categoría gramatical.', icono: 'FolderTree', archivoImagen: 'Clasifica las palabras.webp', imagen: imgEjercicio('Clasifica las palabras.webp') },
+  { id: 'completar', competencia: 'Gramática', titulo: 'Completa la frase', descripcion: 'Selecciona la forma gramatical adecuada para rellenar el hueco.', icono: 'TextCursorInput', archivoImagen: 'Completa la frase.webp', imagen: imgEjercicio('Completa la frase.webp') },
+  { id: 'corregir', competencia: 'Gramática', titulo: 'Corrige el error', descripcion: 'Detecta la opción correctamente escrita según las normas de la RAE.', icono: 'Wrench', archivoImagen: 'Corrige el error.webp', imagen: imgEjercicio('Corrige el error.webp') },
+  { id: 'analisis', competencia: 'Gramática', titulo: 'Analiza la frase', descripcion: 'Determina con precisión la categoría de cada palabra en contexto.', icono: 'Microscope', archivoImagen: 'Quiz de conjugación.webp', imagen: imgEjercicio('Quiz de conjugación.webp') },
+  { id: 'conjugacion', competencia: 'Conjugación', titulo: 'Quiz de conjugación', descripcion: 'Conjuga verbos regulares e irregulares en presente, pasado, futuro y subjuntivo.', icono: 'Zap', archivoImagen: '# Quiz de conjugación.webp', imagen: imgEjercicio('# Quiz de conjugación.webp') },
+  { id: 'vocabulario', competencia: 'Vocabulario', titulo: 'Quiz de vocabulario', descripcion: 'Elige la traducción o el término correcto en contexto cotidiano y profesional.', icono: 'BookMarked', archivoImagen: '# Quiz de vocabulario.webp', imagen: imgEjercicio('# Quiz de vocabulario.webp') },
+  { id: 'asociacion', competencia: 'Vocabulario', titulo: 'Asocia palabra y traducción', descripcion: 'Empareja términos en español con su equivalente exacto en francés.', icono: 'Link2', imagen: null },
+  { id: 'comprension', competencia: 'Lectura y Escucha', titulo: 'Comprensión rápida', descripcion: 'Lee o escucha un breve enunciado en español y responde a la pregunta.', icono: 'BookText', imagen: null },
 ]
 
 export const NIVELES = [
@@ -140,6 +147,78 @@ export const EJERCICIOS = {
       { pregunta: 'Indica la clase de cada palabra.', categorias: ['interjeccion', 'pronombre', 'verbo', 'preposicion', 'sustantivo'], palabras: [A('¡Ojalá!', 'interjeccion'), A('él', 'pronombre'), A('venga', 'verbo'), A('con', 'preposicion'), A('alegría', 'sustantivo')], explicacion: '«¡Ojalá!» interjección desiderativa; «él» pronombre de 3.ª persona; «venga» verbo de subjuntivo; «con» preposición; «alegría» sustantivo abstracto.' },
       { pregunta: 'Indica la clase de cada palabra.', categorias: ['adverbio', 'verbo', 'determinante', 'sustantivo', 'adjetivo'], palabras: [A('Quizás', 'adverbio'), A('compren', 'verbo'), A('tres', 'determinante'), A('cuadernos', 'sustantivo'), A('nuevos', 'adjetivo')], explicacion: '«Quizás» adverbio de duda; «compren» verbo; «tres» determinante numeral cardinal; «cuadernos» sustantivo; «nuevos» adjetivo.' },
       { pregunta: 'Indica la clase de cada palabra.', categorias: ['sustantivo', 'verbo', 'conjuncion', 'pronombre', 'adverbio'], palabras: [A('Pedro', 'sustantivo'), A('llegó', 'verbo'), A('porque', 'conjuncion'), A('alguien', 'pronombre'), A('llamó', 'verbo'), A('tarde', 'adverbio')], explicacion: '«Pedro» sustantivo propio; «llegó» y «llamó» verbos; «porque» conjunción causal; «alguien» pronombre indefinido; «tarde» adverbio de tiempo.' },
+    ],
+  },
+
+  conjugacion: {
+    basico: [
+      { pregunta: 'Completa en presente: «Nosotros ___ (hablar) español en clase.»', opciones: ['hablamos', 'hablan', 'hablo', 'habláis'], correcta: 0, explicacion: 'En presente de indicativo, la 1.ª persona del plural de un verbo en -ar termina en -amos: «hablamos».' },
+      { pregunta: 'Completa en presente: «María ___ (tener) dos hermanos.»', opciones: ['tiene', 'tengo', 'tienes', 'tienen'], correcta: 0, explicacion: '«Tener» diptonga en 3.ª persona singular: «tiene».' },
+      { pregunta: 'Completa en presente: «Yo ___ (ir) al mercado los sábados.»', opciones: ['voy', 'vas', 'va', 'vamos'], correcta: 0, explicacion: 'El verbo «ir» es irregular en 1.ª persona del singular: «voy».' },
+    ],
+    intermedio: [
+      { pregunta: 'Completa en indefinido: «Ayer nosotros ___ (visitar) el Museo del Prado.»', opciones: ['visitamos', 'visitábamos', 'visitaremos', 'visitemos'], correcta: 0, explicacion: 'Con «ayer», la acción puntual terminada usa el pretérito indefinido: «visitamos».' },
+      { pregunta: 'Completa en pretérito perfecto: «Esta semana ya ___ (leer, yo) dos artículos.»', opciones: ['he leído', 'leí', 'leía', 'leeré'], correcta: 0, explicacion: '«Esta semana» incluye el presente; se usa el pretérito perfecto («he leído»).' },
+      { pregunta: 'Completa en imperfecto: «Cuando era pequeño, siempre ___ (jugar) en el parque.»', opciones: ['jugaba', 'jugué', 'jugaré', 'juego'], correcta: 0, explicacion: 'Para hábitos en el pasado se emplea el pretérito imperfecto: «jugaba».' },
+    ],
+    avanzado: [
+      { pregunta: 'Completa en subjuntivo: «Espero que ___ (tener, tú) un viaje excelente.»', opciones: ['tengas', 'tienes', 'tendrás', 'tuviste'], correcta: 0, explicacion: 'Tras verbos de deseo («espero que»), se utiliza el presente de subjuntivo: «tengas».' },
+      { pregunta: 'Completa en futuro: «Mañana el equipo ___ (presentar) el informe final.»', opciones: ['presentará', 'presentó', 'presentaba', 'presentaría'], correcta: 0, explicacion: 'La 3.ª persona del singular del futuro simple añade -á al infinitivo: «presentará».' },
+      { pregunta: 'Completa en condicional: «¿___ (poder, usted) ayudarme con esta reserva?»', opciones: ['Podría', 'Puede', 'Pudo', 'Pueda'], correcta: 0, explicacion: 'El condicional simple («podría») expresa petición cortés.' },
+    ],
+  },
+
+  vocabulario: {
+    basico: [
+      { pregunta: '¿Qué significa en francés «la habitación doble»?', opciones: ['la chambre double', 'le petit-déjeuner', 'la valise'], correcta: 0, explicacion: '«La habitación doble» designa une chambre pour deux personnes.' },
+      { pregunta: '¿Cómo se dice «l’addition, s’il vous plaît» en un restaurante?', opciones: ['La cuenta, por favor', 'El desayuno, por favor', 'La receta, por favor'], correcta: 0, explicacion: 'En español se pide la factura de la comida diciendo «la cuenta, por favor».' },
+      { pregunta: '¿Qué significa «la estación de tren»?', opciones: ['la gare', 'l’aéroport', 'la pharmacie'], correcta: 0, explicacion: '«La estación de tren» es la gare ferroviaire.' },
+    ],
+    intermedio: [
+      { pregunta: '¿Qué es «la sobremesa» en la cultura española?', opciones: ['La charla tranquila después de comer', 'Un tipo de sombrero', 'El primer plato del menú'], correcta: 0, explicacion: 'Es la costumbre de quedarse conversando alrededor de la mesa tras la comida.' },
+      { pregunta: 'En tecnología, ¿qué significa «compartir la pantalla»?', opciones: ['partager l’écran', 'télécharger un fichier', 'changer le mot de passe'], correcta: 0, explicacion: '«Pantalla» significa écran; «compartir la pantalla» es partager l’écran.' },
+      { pregunta: 'En turismo, ¿qué es «la media pensión»?', opciones: ['la demi-pension', 'le forfait tout compris', 'l’enregistrement tardif'], correcta: 0, explicacion: 'Incluye alojamiento, desayuno y una comida principal (almuerzo o cena).' },
+    ],
+    avanzado: [
+      { pregunta: 'En analítica turística, ¿qué mide el «RevPAR»?', opciones: ['El ingreso por habitación disponible', 'La satisfacción media de los empleados', 'El número de vuelos cancelados'], correcta: 0, explicacion: 'RevPAR (Revenue Per Available Room) combina ocupación y tarifa media diaria.' },
+      { pregunta: '¿Qué significa «mitigar el sesgo algorítmico»?', opciones: ['atténuer le biais algorithmique', 'supprimer les cookies', 'accélérer le réseau'], correcta: 0, explicacion: '«Sesgo» equivale a biais en contexto científico y de datos.' },
+      { pregunta: '¿Qué son «las energías renovables»?', opciones: ['les énergies renouvelables', 'les ressources épuisables', 'les déchets plastiques'], correcta: 0, explicacion: 'Energías limpias como la solar, eólica o hidráulica.' },
+    ],
+  },
+
+  asociacion: {
+    basico: [
+      { pregunta: 'Asocia cada palabra española con su traducción francesa.', pares: [{ es: 'el desayuno', fr: 'le petit-déjeuner' }, { es: 'la maleta', fr: 'la valise' }, { es: 'la cocina', fr: 'la cuisine' }], explicacion: 'Vocabulario esencial A1 de viajes y vida cotidiana.' },
+      { pregunta: 'Asocia cada expresión básica con su sentido.', pares: [{ es: '¡Mucho gusto!', fr: 'Enchanté(e) !' }, { es: 'Hasta luego', fr: 'À tout à l’heure' }, { es: '¿Cuánto cuesta?', fr: 'Combien ça coûte ?' }], explicacion: 'Fórmulas cotidianas de saludo, despedida y compras.' },
+      { pregunta: 'Asocia cada lugar de la ciudad con su traducción.', pares: [{ es: 'la librería', fr: 'la librairie' }, { es: 'la farmacia', fr: 'la pharmacie' }, { es: 'la plaza mayor', fr: 'la grand-place' }], explicacion: 'Lugares básicos para orientarse en cualquier ciudad hispana.' },
+    ],
+    intermedio: [
+      { pregunta: 'Asocia cada término de transporte y viajes.', pares: [{ es: 'el andén', fr: 'le quai' }, { es: 'ida y vuelta', fr: 'aller-retour' }, { es: 'entrada tardía', fr: 'arrivée tardive' }], explicacion: 'Léxico práctico de estación y recepción hotelera.' },
+      { pregunta: 'Asocia cada palabra con su regionalismo equivalente.', pares: [{ es: 'el tinto (Colombia)', fr: 'el café solo' }, { es: 'la palta (Chile)', fr: 'el aguacate' }, { es: 'el subte (Argentina)', fr: 'el metro' }], explicacion: 'Regionalismos frecuentes del español latinoamericano.' },
+      { pregunta: 'Asocia estos términos de tecnología.', pares: [{ es: 'la contraseña', fr: 'le mot de passe' }, { es: 'descargar', fr: 'télécharger' }, { es: 'el ordenador', fr: 'l’ordinateur' }], explicacion: 'Vocabulario digital indispensable en español.' },
+    ],
+    avanzado: [
+      { pregunta: 'Asocia los conceptos clave de datos y turismo.', pares: [{ es: 'tasa de ocupación', fr: 'taux d’occupation' }, { es: 'alerta temprana', fr: 'alerte précoce' }, { es: 'picos de demanda', fr: 'pics de demande' }], explicacion: 'Indicadores clave de gestión hotelera basada en datos.' },
+      { pregunta: 'Asocia cada expresión cultural hispana.', pares: [{ es: '¡Pura vida! (Costa Rica)', fr: 'Tout va bien / Belle vie' }, { es: 'la sobremesa (España)', fr: 'discussion après le repas' }, { es: 'la once (Chile)', fr: 'goûter de l’après-midi' }], explicacion: 'Expresiones culturales emblemáticas del mundo hispano.' },
+      { pregunta: 'Asocia conectores argumentativos.', pares: [{ es: 'sin embargo', fr: 'cependant' }, { es: 'por lo tanto', fr: 'par conséquent' }, { es: 'a pesar de', fr: 'malgré' }], explicacion: 'Conectores clave para estructurar opiniones de nivel B2–C1.' },
+    ],
+  },
+
+  comprension: {
+    basico: [
+      { pregunta: 'Lee y escucha: «El desayuno se sirve de siete y media a diez en el comedor de la primera planta.» ¿Dónde está el comedor?', opciones: ['En la primera planta', 'En la recepción', 'En la terraza'], correcta: 0, explicacion: 'La frase indica literalmente: «en el comedor de la primera planta».' },
+      { pregunta: 'Lee y escucha: «Cada sábado Lucía compra naranjas y tomates en el puesto de Antonio.» ¿Qué compra Lucía?', opciones: ['Fruta y verdura', 'Pan y queso', 'Café y zumo'], correcta: 0, explicacion: 'Naranjas (fruta) y tomates (verdura/hortaliza).' },
+      { pregunta: 'Lee y escucha: «Siga todo recto y gire a la derecha después del banco.» ¿Hacia dónde debe girar?', opciones: ['A la derecha', 'A la izquierda', 'Hacia atrás'], correcta: 0, explicacion: 'La indicación dice claramente «gire a la derecha».' },
+    ],
+    intermedio: [
+      { pregunta: 'Lee y escucha: «Los hoteles de la costa sustituyen los plásticos de un solo uso por materiales reciclables.» ¿Qué eliminan?', opciones: ['Los plásticos desechables', 'Las placas solares', 'Los desayunos locales'], correcta: 0, explicacion: 'Sustituyen los plásticos de un solo uso para ser más sostenibles.' },
+      { pregunta: 'Lee y escucha: «La tarifa media diaria subió un ocho por ciento gracias a las reservas directas en la web.» ¿Por qué subió?', opciones: ['Por las reservas directas en la web', 'Por un cierre temporal', 'Por una huelga de trenes'], correcta: 0, explicacion: 'El texto atribuye la mejora al canal de reserva directa en la página web.' },
+      { pregunta: 'Lee y escucha: «En Argentina, el cebador prepara el mate y lo comparte en ronda.» ¿Qué hace el cebador?', opciones: ['Prepara y pasa el mate al grupo', 'Toca el tango con bandoneón', 'Vende empanadas en la plaza'], correcta: 0, explicacion: 'El cebador es quien prepara y sirve la infusión en ronda.' },
+    ],
+    avanzado: [
+      { pregunta: 'Lee y escucha: «Para proteger la privacidad, la normativa exige trabajar con datos agregados y anonimizados.» ¿Qué requisito exige la normativa?', opciones: ['Datos agregados y anonimizados', 'Publicar datos individuales', 'Eliminar las bases de datos'], correcta: 0, explicacion: 'El uso de datos agregados y anonimizados evita identificar a personas concretas.' },
+      { pregunta: 'Lee y escucha: «Aunque algunos vecinos dudaron al principio, la peatonalización redujo la contaminación acústica.» ¿Qué resultado tuvo la medida?', opciones: ['Disminuyó el ruido urbano', 'Aumentó el tráfico privado', 'Cerró las escuelas'], correcta: 0, explicacion: 'Contaminación acústica significa exceso de ruido en la ciudad.' },
+      { pregunta: 'Lee y escucha: «El procesamiento del lenguaje natural detecta quejas recurrentes en reseñas online y lanza una alerta temprana.» ¿Para qué sirve?', opciones: ['Detectar problemas repetidos con rapidez', 'Traducir menús impresos', 'Reservar vuelos automáticamente'], correcta: 0, explicacion: 'Permite anticipar y corregir fallos antes de que afecten a la reputación.' },
     ],
   },
 }

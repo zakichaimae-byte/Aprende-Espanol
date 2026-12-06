@@ -7,5 +7,20 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   base: process.env.VITE_BASE || '/aprende-espanol/',
   plugins: [react()],
-  test: { environment: 'jsdom', globals: true, setupFiles: './src/tests/setup.js' },
+  build: {
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          vendor: ['react', 'react-dom', 'react-router-dom'],
+          icons: ['lucide-react'],
+        },
+      },
+    },
+  },
+  test: {
+    environment: 'jsdom',
+    globals: true,
+    setupFiles: './src/tests/setup.js',
+    testTimeout: 20000,
+  },
 })

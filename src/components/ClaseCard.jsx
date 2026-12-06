@@ -63,9 +63,9 @@ export default function ClaseCard({ clase }) {
       className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-charbon/10 bg-white shadow-sm transition-all duration-200 hover:-translate-y-1 hover:border-rojo/40 hover:shadow-editorial"
     >
       {/* Vignette illustrée en haut de la carte */}
-      <div className="relative h-32 w-full overflow-hidden border-b border-charbon/10 bg-crema/40 p-2 transition-transform duration-300 group-hover:scale-[1.02]">
-        <Ilustracion className="h-full w-full object-contain" />
-        <span className={`absolute right-3 top-3 rounded-full border px-2.5 py-0.5 font-display text-xs font-bold tracking-wider ${estilo.badge} bg-white/90 backdrop-blur-sm`}>
+      <div className="relative aspect-square w-full flex items-center justify-center border-b border-charbon/15 bg-crema/75 p-2.5">
+        <Ilustracion className="h-full w-full rounded-xl object-contain" />
+        <span className={`absolute right-3.5 top-3.5 rounded-full border px-2.5 py-0.5 font-display text-xs font-bold tracking-wider ${estilo.badge} bg-white/95 backdrop-blur-sm`}>
           {estilo.numero}
         </span>
       </div>

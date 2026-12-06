@@ -1,9 +1,14 @@
-import { Printer, Download, Sparkles, Volume2 } from 'lucide-react'
+import { useState } from 'react'
+import { Printer, Download, Sparkles, Volume2, ZoomIn, X as XIcon, FileText, Eye, CheckCircle2 } from 'lucide-react'
 import { CLASES, NOTA_ARTICULOS } from '../data/clases.js'
 import { getIcono } from '../utils/iconos.js'
 import { getIlustracion } from '../components/illustrations/GrammarIllustrations.jsx'
+import { IMAGEN_RESUMEN, IMAGENES_CLASES } from '../assets/images/index.js'
 import { useAudio } from '../hooks/useAudio.js'
 import AudioButton from '../components/AudioButton.jsx'
+import FichaResumenModal from '../components/FichaResumenModal.jsx'
+import { getCurso } from '../data/cursos/index.js'
+import { getSoporteCurso } from '../data/soportesCursos.js'
 
 // Métadonnées pédagogiques synthétiques pour l'infographie 3x3
 const INFO_CLASES = {
@@ -92,6 +97,14 @@ const INFO_CLASES = {
 
 export default function Resumen() {
   const { pronunciar, detener, estaReproduciendo, velocidad, cambiarVelocidad, VELOCIDADES } = useAudio()
+  const [zoom, setZoom] = useState(false)
+  const [modalSustantivo, setModalSustantivo] = useState(false)
+  const [modalVerbo, setModalVerbo] = useState(false)
+
+  const cursoSustantivo = getCurso('sustantivo')
+  const soporteSustantivo = getSoporteCurso('sustantivo')
+  const cursoVerbo = getCurso('verbo')
+  const soporteVerbo = getSoporteCurso('verbo')
 
   const handlePrint = () => {
     window.print()
@@ -140,6 +153,171 @@ export default function Resumen() {
         </p>
       </div>
 
+      {/* CARTE DÉDIÉE : EL SUSTANTIVO — FICHA DE RESUMEN */}
+      <div className="mt-8 print:hidden">
+        <div className="overflow-hidden rounded-3xl border-2 border-rojo/20 bg-gradient-to-r from-crema/60 via-white to-crema/40 p-6 shadow-editorial sm:p-8">
+          <div className="grid gap-6 md:grid-cols-12 md:items-center">
+            {/* Illustration officielle de Sustantivo */}
+            <div className="md:col-span-4">
+              <div className="aspect-square w-full max-w-[220px] mx-auto flex items-center justify-center rounded-2xl border border-charbon/15 bg-crema/75 p-2 shadow-sm">
+                <img
+                  src={IMAGENES_CLASES.sustantivo.src}
+                  alt={IMAGENES_CLASES.sustantivo.alt}
+                  className="h-full w-full rounded-xl object-contain"
+                />
+              </div>
+            </div>
+
+            {/* Titre, description et boutons d'action réels */}
+            <div className="md:col-span-8 flex flex-col justify-between">
+              <div>
+                <div className="inline-flex items-center gap-2 rounded-full bg-rojo/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-rojo">
+                  <FileText size={14} />
+                  <span>Ficha de síntesis descargable · Lección 1</span>
+                </div>
+                <h2 className="mt-3 font-display text-2xl font-extrabold text-charbon sm:text-3xl">
+                  EL SUSTANTIVO — Ficha de resumen
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-charbon/80 sm:text-base">
+                  Ficha de revisión sintética completa para preparar controles y exámenes: definición esencial, clasificación integral, reglas del género y número, la particularidad de «el agua», funciones sintácticas y errores frecuentes. Formato A4 oficial listo para descargar o imprimir.
+                </p>
+              </div>
+
+              {/* Boutons « Ver resumen » et « Descargar PDF » */}
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setModalSustantivo(true)}
+                  className="inline-flex items-center gap-2 rounded-xl bg-charbon px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-rojo active:scale-95"
+                >
+                  <Eye size={16} />
+                  <span>Ver resumen</span>
+                </button>
+
+                <a
+                  href={`${import.meta.env.BASE_URL || '/'}documentos/resumenes/Resumen_El_Sustantivo.pdf`}
+                  download="Resumen_El_Sustantivo.pdf"
+                  className="inline-flex items-center gap-2 rounded-xl bg-rojo px-5 py-3 text-sm font-bold text-white shadow-calida transition-all hover:bg-[#72111A] active:scale-95"
+                >
+                  <Download size={16} />
+                  <span>Descargar PDF</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* CARTE DÉDIÉE : EL VERBO — FICHA DE RESUMEN */}
+      <div className="mt-8 print:hidden">
+        <div className="overflow-hidden rounded-3xl border-2 border-terracotta/20 bg-gradient-to-r from-crema/60 via-white to-crema/40 p-6 shadow-editorial sm:p-8">
+          <div className="grid gap-6 md:grid-cols-12 md:items-center">
+            {/* Illustration officielle de Verbo */}
+            <div className="md:col-span-4">
+              <div className="aspect-square w-full max-w-[220px] mx-auto flex items-center justify-center rounded-2xl border border-charbon/15 bg-crema/75 p-2 shadow-sm">
+                <img
+                  src={IMAGENES_CLASES.verbo.src}
+                  alt={IMAGENES_CLASES.verbo.alt}
+                  className="h-full w-full rounded-xl object-contain"
+                />
+              </div>
+            </div>
+
+            {/* Titre, description et boutons d'action réels */}
+            <div className="md:col-span-8 flex flex-col justify-between">
+              <div>
+                <div className="inline-flex items-center gap-2 rounded-full bg-rojo/10 px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-rojo">
+                  <FileText size={14} />
+                  <span>Ficha de síntesis descargable · Lección 3</span>
+                </div>
+                <h2 className="mt-3 font-display text-2xl font-extrabold text-charbon sm:text-3xl">
+                  EL VERBO — Ficha de resumen
+                </h2>
+                <p className="mt-2 text-sm leading-relaxed text-charbon/80 sm:text-base">
+                  Ficha de síntesis integral y conjugación en formato oficial A4: las tres conjugaciones canónicas (-ar, -er, -ir), modos y tiempos, paradigmas regulares, alternancias vocálicas y diptongación, la gran distinción SER vs. ESTAR vs. HABER, pretéritos fuertes, perífrasis indispensables y errores frecuentes.
+                </p>
+              </div>
+
+              {/* Boutons « Ver resumen » et « Descargar PDF » */}
+              <div className="mt-6 flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => setModalVerbo(true)}
+                  className="inline-flex items-center gap-2 rounded-xl bg-charbon px-5 py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-rojo active:scale-95"
+                >
+                  <Eye size={16} />
+                  <span>Ver resumen</span>
+                </button>
+
+                <a
+                  href={`${import.meta.env.BASE_URL || '/'}documentos/resumenes/Resumen_El_Verbo.pdf`}
+                  download="Resumen_El_Verbo.pdf"
+                  className="inline-flex items-center gap-2 rounded-xl bg-rojo px-5 py-3 text-sm font-bold text-white shadow-calida transition-all hover:bg-[#72111A] active:scale-95"
+                >
+                  <Download size={16} />
+                  <span>Descargar PDF</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* INFOGRAPHIE ILLUSTRÉE COMPLÈTE — Image de l'utilisateur */}
+      <div className="mt-8 print:hidden">
+        <div className="overflow-hidden rounded-3xl border border-charbon/15 bg-white shadow-editorial">
+          <div className="relative group cursor-pointer bg-crema/75 p-3" onClick={() => setZoom(true)}>
+            <img
+              src={IMAGEN_RESUMEN.src}
+              alt={IMAGEN_RESUMEN.alt}
+              className="h-auto w-full rounded-2xl object-contain block"
+              loading="lazy"
+            />
+            <div className="absolute inset-0 flex items-center justify-center bg-charbon/0 transition-all duration-200 group-hover:bg-charbon/20">
+              <span className="rounded-full bg-white/90 p-3 opacity-0 shadow-lg backdrop-blur transition-all duration-200 group-hover:opacity-100 group-hover:scale-100 scale-90">
+                <ZoomIn size={24} className="text-charbon" />
+              </span>
+            </div>
+          </div>
+          <div className="flex items-center justify-between border-t border-charbon/10 px-6 py-3">
+            <p className="text-sm font-semibold text-charbon/75">
+              Infografía de las nueve clases de palabras · Toca para ampliar
+            </p>
+            <a
+              href={IMAGEN_RESUMEN.src}
+              download="resumen-nueve-clases.png"
+              className="inline-flex items-center gap-2 rounded-xl bg-amarillo px-4 py-2 text-xs font-bold text-charbon shadow-dorada transition-all hover:bg-[#E8B835] active:scale-95"
+            >
+              <Download size={14} />
+              <span>Descargar imagen</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      {/* Lightbox / Zoom modal */}
+      {zoom && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-charbon/80 backdrop-blur-sm p-4 print:hidden"
+          onClick={() => setZoom(false)}
+        >
+          <button
+            type="button"
+            onClick={() => setZoom(false)}
+            className="absolute right-6 top-6 rounded-full bg-white/90 p-2 text-charbon shadow-lg transition-all hover:bg-white active:scale-95"
+            aria-label="Cerrar zoom"
+          >
+            <XIcon size={24} />
+          </button>
+          <img
+            src={IMAGEN_RESUMEN.src}
+            alt={IMAGEN_RESUMEN.alt}
+            className="max-h-[90vh] max-w-[95vw] rounded-2xl object-contain shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          />
+        </div>
+      )}
+
       {/* AFFICHE INFOGRAPHIQUE 3 x 3 OPTIMISÉE A4 */}
       <div
         id="ficha"
@@ -182,9 +360,9 @@ export default function Resumen() {
               >
                 <div>
                   {/* Miniature illustrée */}
-                  <div className="relative h-28 w-full overflow-hidden rounded-xl border border-charbon/10 bg-crema/40 p-2 print:h-20 print:p-1">
-                    <Ilustracion className="h-full w-full object-contain" />
-                    <span className="absolute right-2 top-2 rounded-full bg-white/95 px-2 py-0.5 font-display text-[10px] font-bold text-charbon shadow-sm print:text-[8px]">
+                  <div className="relative aspect-square w-full flex items-center justify-center rounded-xl border border-charbon/15 bg-crema/75 p-2 print:h-24">
+                    <Ilustracion className="h-full w-full rounded-lg object-contain" />
+                    <span className="absolute right-2.5 top-2.5 rounded-full bg-white/95 px-2 py-0.5 font-display text-[10px] font-bold text-charbon shadow-sm print:text-[8px]">
                       #{String(idx + 1).padStart(2, '0')}
                     </span>
                   </div>
@@ -248,6 +426,22 @@ export default function Resumen() {
           </div>
         </footer>
       </div>
+
+      {/* Modal de consultation complète de la fiche de synthèse Sustantivo */}
+      <FichaResumenModal
+        isOpen={modalSustantivo}
+        onClose={() => setModalSustantivo(false)}
+        curso={cursoSustantivo}
+        soporte={soporteSustantivo}
+      />
+
+      {/* Modal de consultation complète de la fiche de síntesis Verbo */}
+      <FichaResumenModal
+        isOpen={modalVerbo}
+        onClose={() => setModalVerbo(false)}
+        curso={cursoVerbo}
+        soporte={soporteVerbo}
+      />
     </div>
   )
 }
