@@ -1,5 +1,5 @@
 import { ExternalLink, BookOpen, GraduationCap, ShieldCheck, Sparkles, UserCheck } from 'lucide-react'
-import { CREADORA, REFERENCIAS } from '../data/equipo.js'
+import { CREADORA, MOSTRAR_CREADORA, REFERENCIAS } from '../data/equipo.js'
 
 export default function SobreNosotros() {
   return (
@@ -51,8 +51,9 @@ export default function SobreNosotros() {
         </div>
       </div>
 
-      {/* La creadora del proyecto */}
-      <section className="mt-14 border-t border-charbon/10 pt-8" aria-labelledby="titulo-creadora">
+      {/* La creadora del proyecto (controlada por MOSTRAR_CREADORA para conservar los datos y poder reactivarla fácilmente) */}
+      {MOSTRAR_CREADORA && (
+        <section className="mt-14 border-t border-charbon/10 pt-8" aria-labelledby="titulo-creadora">
         <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-terracotta">
           <UserCheck size={14} aria-hidden="true" />
           <span>La creadora del proyecto</span>
@@ -102,7 +103,8 @@ export default function SobreNosotros() {
             </div>
           </div>
         </div>
-      </section>
+        </section>
+      )}
 
       {/* Sources et références académiques */}
       <div className="mt-14 border-t border-charbon/10 pt-8">

@@ -20,7 +20,8 @@ import { IMAGENES_CLASES, IMAGENES_COMPETENCIAS, IMAGEN_GLOBAL, IMAGEN_RESUMEN }
 import { compararTranscripcion } from '../services/speechRecognitionService.js'
 import { crearTarjetas } from '../utils/flashcards.js'
 import { crearPreguntasReto } from '../utils/juegos.js'
-import { CREADORA, EQUIPO, REFERENCIAS } from '../data/equipo.js'
+import { CREADORA, EQUIPO, MOSTRAR_CREADORA, REFERENCIAS } from '../data/equipo.js'
+import { seleccionarVocesDialogo, detectarGeneroVoz, inferirGeneroHablante } from '../hooks/useAudio.js'
 import { getIcono } from '../utils/iconos.js'
 
 const ids = CLASES.map((c) => c.id)
@@ -31,7 +32,7 @@ describe('contenido y gramática', () => {
     ids.forEach((id) => {
       const L = LECCIONES[id]
       expect(L, id).toBeTruthy()
-      ;['definicion', 'explicacion', 'ejemplos', 'frases', 'tipos', 'tabla', 'errores', 'ejercicio'].forEach((k) => expect(L[k], `${id}.${k}`).toBeTruthy())
+        ;['definicion', 'explicacion', 'ejemplos', 'frases', 'tipos', 'tabla', 'errores', 'ejercicio'].forEach((k) => expect(L[k], `${id}.${k}`).toBeTruthy())
       L.frases.forEach((f) => expect(f.palabra).toBeTruthy())
       L.ejercicio.forEach((q) => expect(q.correcta).toBeLessThan(q.opciones.length))
       L.tabla.filas.forEach((f) => expect(f).toHaveLength(L.tabla.cabeceras.length))
@@ -56,9 +57,9 @@ describe('contenido y gramática', () => {
       expect(c.ejemplos.length, c.id).toBeGreaterThan(0)
       expect(c.ejercicios.length, c.id).toBeGreaterThan(0)
       expect(c.resumen, c.id).toBeTruthy()
-      ;[c.ejercicios, c.ejerciciosFaciles, c.ejerciciosIntermedios, c.ejerciciosAvanzados, c.testFinal]
-        .filter(Array.isArray)
-        .forEach((lista) => lista.forEach((q) => expect(q.correcta, c.id).toBeLessThan(q.opciones.length)))
+        ;[c.ejercicios, c.ejerciciosFaciles, c.ejerciciosIntermedios, c.ejerciciosAvanzados, c.testFinal]
+          .filter(Array.isArray)
+          .forEach((lista) => lista.forEach((q) => expect(q.correcta, c.id).toBeLessThan(q.opciones.length)))
     })
 
     const alfabeto = CURSOS_GRAMATICA_COMPLETO.find((c) => c.id === 'fund-01-alfabeto')
@@ -219,12 +220,50 @@ describe('leer y escuchar', () => {
     })
   })
 
-  it('los diálogos de escuchar cubren A1-C1 y tienen intervenciones y preguntas válidas', () => {
+  it('los diálogos de escuchar cubren A1-C1 y tienen intervenciones con género y preguntas válidas', () => {
     expect(AUDIOS_ESCUCHAR.length).toBeGreaterThanOrEqual(8)
     AUDIOS_ESCUCHAR.forEach((a) => {
       expect(a.dialogo.length).toBeGreaterThan(0)
+      const generos = new Set(a.dialogo.map((l) => l.genero))
+      expect(['F', 'M'].some((g) => generos.has(g))).toBe(true)
+      expect(generos.size, a.id).toBe(2)
       a.preguntas.forEach((q) => expect(q.correcta).toBeLessThan(q.opciones.length))
     })
+  })
+
+  it('seleccionarVocesDialogo asigna dos voces es-ES distintas (femenina y masculina) con respaldo compatible', () => {
+    const elviraEs = { name: 'Microsoft Elvira Online (Natural) - Spanish (Spain)', lang: 'es-ES' }
+    const alvaroEs = { name: 'Microsoft Álvaro Online (Natural) - Espagnol (Espagne)', lang: 'es-ES' }
+    const jorgeMx = { name: 'Microsoft Jorge Online (Natural) - Spanish (Mexico)', lang: 'es-MX' }
+    const helenaEs = { name: 'Microsoft Helena - Spanish (Spain)', lang: 'es-ES' }
+    const googleEs = { name: 'Google español', lang: 'es-ES' }
+    const googleUs = { name: 'Google español de Estados Unidos', lang: 'es-US' }
+
+    const parEs = seleccionarVocesDialogo([elviraEs, alvaroEs, jorgeMx])
+    expect(parEs.femenina).toBe(elviraEs)
+    expect(parEs.masculina).toBe(alvaroEs)
+    expect(parEs.tieneVozMasculinaReal).toBe(true)
+    expect(parEs.femenina).not.toBe(parEs.masculina)
+
+    // Si no hay voz masculina es-ES, busca otra voz masculina española compatible antes de repetir
+    const conRespaldo = seleccionarVocesDialogo([helenaEs, jorgeMx])
+    expect(conRespaldo.femenina).toBe(helenaEs)
+    expect(conRespaldo.masculina).toBe(jorgeMx)
+    expect(conRespaldo.tieneVozMasculinaReal).toBe(true)
+    expect(conRespaldo.femenina).not.toBe(conRespaldo.masculina)
+
+    // Si el navegador solo tiene voces femeninas (ej. Google español + es-US), marca tieneVozMasculinaReal=false para diferenciar por timbre
+    const soloFemeninas = seleccionarVocesDialogo([googleEs, googleUs])
+    expect(soloFemeninas.femenina).toBe(googleEs)
+    expect(soloFemeninas.masculina).toBe(googleEs)
+    expect(soloFemeninas.tieneVozMasculinaReal).toBe(false)
+
+    expect(detectarGeneroVoz(elviraEs)).toBe('F')
+    expect(detectarGeneroVoz(alvaroEs)).toBe('M')
+    expect(detectarGeneroVoz({ name: 'es-ES-AlvaroNeural', lang: 'es-ES' })).toBe('M')
+    expect(detectarGeneroVoz(googleEs)).toBe('F')
+    expect(inferirGeneroHablante('Lucía')).toBe('F')
+    expect(inferirGeneroHablante('Tomás')).toBe('M')
   })
 
   it('todas las imágenes de public/images/LEER y ESCUCHAR están enlazadas sin archivos huérfanos', () => {
@@ -255,8 +294,9 @@ describe('leer y escuchar', () => {
     })
   })
 
-  it('la foto de la creadora en public/images/nosotros está enlazada sin archivos huérfanos', () => {
+  it('la foto de la creadora y sus datos se conservan ocultos mediante MOSTRAR_CREADORA sin archivos huérfanos', () => {
     const dirNosotros = path.resolve(process.cwd(), 'public/images/nosotros')
+    expect(MOSTRAR_CREADORA).toBe(false)
     expect(CREADORA.foto).toBeTruthy()
     expect(CREADORA.archivoImagen).toBeTruthy()
     expect(fs.existsSync(path.join(dirNosotros, CREADORA.archivoImagen)), CREADORA.archivoImagen).toBe(true)
@@ -299,12 +339,12 @@ describe('cultura y blog', () => {
       expect(p.quiz.length).toBeGreaterThan(0)
       p.quiz.forEach((q) => expect(q.correcta).toBeLessThan(q.opciones.length))
 
-      ;['archivoImagen', 'archivoGastronomia', 'archivoTradiciones', 'archivoMusica'].forEach((campo) => {
-        if (p[campo]) {
-          expect(fs.existsSync(path.join(dirCultura, p[campo])), `${p.id}:${p[campo]}`).toBe(true)
-          enlazadas.add(p[campo])
-        }
-      })
+        ;['archivoImagen', 'archivoGastronomia', 'archivoTradiciones', 'archivoMusica'].forEach((campo) => {
+          if (p[campo]) {
+            expect(fs.existsSync(path.join(dirCultura, p[campo])), `${p.id}:${p[campo]}`).toBe(true)
+            enlazadas.add(p[campo])
+          }
+        })
     })
 
     const archivosDisco = fs.readdirSync(dirCultura)

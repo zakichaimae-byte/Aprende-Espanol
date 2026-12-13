@@ -3,6 +3,7 @@ import {
   Headphones,
   ArrowLeft,
   Play,
+  Pause,
   Square,
   Eye,
   EyeOff,
@@ -10,7 +11,6 @@ import {
   CheckCircle2,
   XCircle,
   Volume2,
-  Info,
 } from 'lucide-react'
 import { AUDIOS_ESCUCHAR, CONTEXTOS_ESCUCHAR, NIVELES_ESCUCHAR } from '../data/escuchar.js'
 import { useAudio } from '../hooks/useAudio.js'
@@ -24,7 +24,19 @@ export default function Escuchar() {
   const [verTraduccion, setVerTraduccion] = useState(false)
   const [respuestas, setRespuestas] = useState({})
 
-  const { pronunciar, detener, estaReproduciendo, velocidad, cambiarVelocidad, VELOCIDADES } = useAudio()
+  const {
+    pronunciar,
+    pronunciarDialogo,
+    detener,
+    pausar,
+    reanudar,
+    pausado,
+    estaReproduciendo,
+    indiceDialogoActivo,
+    velocidad,
+    cambiarVelocidad,
+    VELOCIDADES,
+  } = useAudio()
   const { audiosCompletados, marcarEscucha, registrarActividad } = useProgreso()
 
   useEffect(() => {
@@ -62,8 +74,8 @@ export default function Escuchar() {
   }
 
   if (activo) {
-    const guionCompleto = activo.dialogo.map((l) => l.es).join('. ')
-    const reproduciendoTodo = estaReproduciendo(guionCompleto)
+    const claveDialogo = activo.id
+    const reproduciendoTodo = estaReproduciendo(claveDialogo)
     const langVoz = activo.lang || 'es-ES'
     const completado = audiosCompletados.includes(activo.id)
 
@@ -156,14 +168,39 @@ export default function Escuchar() {
               <div className="flex flex-wrap items-center gap-3">
                 <button
                   type="button"
-                  onClick={() => (reproduciendoTodo ? detener() : pronunciar(guionCompleto, langVoz))}
+                  onClick={() => {
+                    if (!reproduciendoTodo) {
+                      pronunciarDialogo(activo.dialogo, claveDialogo)
+                    } else if (pausado) {
+                      reanudar()
+                    } else {
+                      pausar()
+                    }
+                  }}
                   className={`inline-flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold text-white shadow-sm transition-all ${
-                    reproduciendoTodo ? 'bg-charbon hover:bg-rojo' : 'bg-rojo hover:bg-[#73121A]'
+                    reproduciendoTodo ? 'bg-terracotta hover:bg-rojo' : 'bg-rojo hover:bg-[#73121A]'
                   }`}
                 >
-                  {reproduciendoTodo ? <Square size={16} /> : <Play size={16} />}
-                  <span>{reproduciendoTodo ? 'Detener audio' : 'Escuchar diálogo completo'}</span>
+                  {reproduciendoTodo && !pausado ? <Pause size={16} /> : <Play size={16} />}
+                  <span>
+                    {!reproduciendoTodo
+                      ? 'Escuchar diálogo completo'
+                      : pausado
+                      ? 'Reanudar audio'
+                      : 'Pausar audio'}
+                  </span>
                 </button>
+
+                {reproduciendoTodo && (
+                  <button
+                    type="button"
+                    onClick={detener}
+                    className="inline-flex items-center gap-2 rounded-xl bg-charbon px-4 py-3 text-sm font-bold text-white shadow-sm transition-all hover:bg-rojo"
+                  >
+                    <Square size={15} />
+                    <span>Detener</span>
+                  </button>
+                )}
 
                 <button
                   type="button"
@@ -189,40 +226,41 @@ export default function Escuchar() {
                   </button>
                 )}
               </div>
-
-              <p className="flex items-start gap-2 text-xs text-charbon/70">
-                <Info size={14} className="mt-0.5 shrink-0 text-terracotta" aria-hidden="true" />
-                <span>
-                  Reproducción generada mediante la síntesis de voz en español del navegador (<em>SpeechSynthesis · {activo.acento || langVoz}</em>). El proyecto está preparado para reproducir grabaciones de estudio en formato MP3 en cuanto se añadan al directorio <code className="rounded bg-white px-1">public/audio/</code>.
-                </span>
-              </p>
             </div>
           )}
 
           {/* Transcripción interactive */}
           {verTranscripcion && (
             <div className="mt-6 space-y-3 rounded-2xl border border-charbon/10 bg-niebla p-5">
-              {activo.dialogo.map((linea, idx) => (
-                <div key={idx} className="flex items-start justify-between gap-3 rounded-xl bg-white p-3.5 shadow-sm">
-                  <div>
-                    <span className="text-xs font-bold uppercase tracking-wider text-rojo">
-                      {linea.hablante}
-                    </span>
-                    <p className="mt-0.5 text-sm font-medium text-charbon">{linea.es}</p>
-                    {verTraduccion && (
-                      <p className="mt-1 text-xs italic text-charbon/65">{linea.fr}</p>
-                    )}
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => pronunciar(linea.es, langVoz)}
-                    aria-label={`Escuchar intervención de ${linea.hablante}`}
-                    className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-crema text-charbon hover:bg-rojo hover:text-white"
+              {activo.dialogo.map((linea, idx) => {
+                const turnoActivo = reproduciendoTodo && indiceDialogoActivo === idx
+                return (
+                  <div
+                    key={idx}
+                    className={`flex items-start justify-between gap-3 rounded-xl p-3.5 shadow-sm transition-colors ${
+                      turnoActivo ? 'bg-crema/80 ring-2 ring-rojo/40' : 'bg-white'
+                    }`}
                   >
-                    <Volume2 size={14} />
-                  </button>
-                </div>
-              ))}
+                    <div>
+                      <span className="text-xs font-bold uppercase tracking-wider text-rojo">
+                        {linea.hablante}
+                      </span>
+                      <p className="mt-0.5 text-sm font-medium text-charbon">{linea.es}</p>
+                      {verTraduccion && (
+                        <p className="mt-1 text-xs italic text-charbon/65">{linea.fr}</p>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => pronunciar(linea.es, 'es-ES', { genero: linea.genero })}
+                      aria-label={`Escuchar intervención de ${linea.hablante}`}
+                      className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-crema text-charbon hover:bg-rojo hover:text-white"
+                    >
+                      <Volume2 size={14} />
+                    </button>
+                  </div>
+                )
+              })}
             </div>
           )}
 

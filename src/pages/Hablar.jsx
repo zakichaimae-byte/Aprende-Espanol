@@ -8,6 +8,8 @@ import {
   CheckCircle2,
   Volume2,
   MessageSquare,
+  Play,
+  Pause,
   Square,
 } from 'lucide-react'
 import {
@@ -53,7 +55,18 @@ export default function Hablar() {
     Boolean(navigator.mediaDevices?.getUserMedia) &&
     typeof MediaRecorder !== 'undefined'
 
-  const { pronunciar, detener, estaReproduciendo, velocidad, cambiarVelocidad, VELOCIDADES } = useAudio()
+  const {
+    pronunciar,
+    pronunciarDialogo,
+    detener,
+    pausar,
+    reanudar,
+    pausado,
+    estaReproduciendo,
+    velocidad,
+    cambiarVelocidad,
+    VELOCIDADES,
+  } = useAudio()
   const { hablarCompletados, marcarHablar, registrarActividad } = useProgreso()
 
   useEffect(() => {
@@ -499,18 +512,57 @@ export default function Hablar() {
           <p className="mt-2 text-sm text-charbon/75">{simActual.contextoFr}</p>
 
           <div className="mt-5 rounded-2xl border border-terracotta/25 bg-crema/45 p-4">
-            <div className="flex items-center justify-between">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-terracotta">
                 <MessageSquare size={13} />
                 <span>Interlocutor</span>
               </span>
-              <button
-                type="button"
-                onClick={() => pronunciar(simActual.mensajeInterlocutor)}
-                className="text-xs font-bold text-rojo hover:underline"
-              >
-                Escuchar intervención
-              </button>
+              <div className="flex flex-wrap items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => pronunciar(simActual.mensajeInterlocutor, 'es-ES', { genero: simActual.interlocutorGenero || 'M' })}
+                  className="text-xs font-bold text-rojo hover:underline"
+                >
+                  Escuchar intervención
+                </button>
+                {simActual.dialogo?.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        const reproduciendoSim = estaReproduciendo(simActual.id)
+                        if (!reproduciendoSim) {
+                          pronunciarDialogo(simActual.dialogo, simActual.id)
+                        } else if (pausado) {
+                          reanudar()
+                        } else {
+                          pausar()
+                        }
+                      }}
+                      className="inline-flex items-center gap-1 rounded-lg bg-rojo px-2.5 py-1 text-xs font-bold text-white hover:bg-[#73121A]"
+                    >
+                      {estaReproduciendo(simActual.id) && !pausado ? <Pause size={12} /> : <Play size={12} />}
+                      <span>
+                        {!estaReproduciendo(simActual.id)
+                          ? 'Escuchar diálogo'
+                          : pausado
+                          ? 'Reanudar'
+                          : 'Pausar'}
+                      </span>
+                    </button>
+                    {estaReproduciendo(simActual.id) && (
+                      <button
+                        type="button"
+                        onClick={detener}
+                        className="inline-flex items-center gap-1 rounded-lg bg-charbon px-2.5 py-1 text-xs font-bold text-white hover:bg-rojo"
+                      >
+                        <Square size={11} />
+                        <span>Detener</span>
+                      </button>
+                    )}
+                  </>
+                )}
+              </div>
             </div>
             <p className="mt-2 font-display text-lg font-bold text-charbon">
               «{simActual.mensajeInterlocutor}»
@@ -538,7 +590,7 @@ export default function Hablar() {
             <div className="mt-4 flex flex-wrap gap-3">
               <button
                 type="button"
-                onClick={() => pronunciar(simActual.respuestaSugerida)}
+                onClick={() => pronunciar(simActual.respuestaSugerida, 'es-ES', { genero: simActual.respuestaGenero || 'F' })}
                 className="inline-flex items-center gap-2 rounded-xl border border-charbon/15 bg-white px-4 py-2 text-xs font-bold text-charbon hover:border-rojo"
               >
                 <Volume2 size={14} />

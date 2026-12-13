@@ -3,6 +3,9 @@
 const BASE = import.meta.env.BASE_URL || '/'
 const imgNosotros = (archivo) => (archivo ? `${BASE}images/nosotros/${encodeURIComponent(archivo)}` : null)
 
+// Cambiar a `true` para volver a mostrar la sección «La creadora del proyecto» en /sobre-nosotros.
+export const MOSTRAR_CREADORA = false
+
 export const CREADORA = {
   nombre: 'Chaimae Zaki',
   rol: 'Fundadora y desarrolladora de Aprende Español',

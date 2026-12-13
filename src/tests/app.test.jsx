@@ -229,7 +229,7 @@ describe('juegos', () => {
   })
 
   it('todas las imágenes visibles en inicio, gramática, ejercicios, cultura, leer y escuchar usan object-contain sin recorte', () => {
-    for (const ruta of ['/', '/gramatica', '/gramatica/categoria/fundamentos', '/gramatica/leccion/fund-01-alfabeto', '/ejercicios', '/cultura', '/leer', '/escuchar', '/sobre-nosotros']) {
+    for (const ruta of ['/', '/gramatica', '/gramatica/categoria/fundamentos', '/gramatica/leccion/fund-01-alfabeto', '/ejercicios', '/cultura', '/leer', '/escuchar']) {
       const { container, unmount } = ir(ruta)
       const imgs = container.querySelectorAll('img')
       expect(imgs.length, ruta).toBeGreaterThan(0)
@@ -247,13 +247,101 @@ describe('juegos', () => {
     expect(leerView.container.querySelectorAll('img')).toHaveLength(10)
     await u.click(screen.getByRole('button', { name: /un sábado en el mercado de madrid/i }))
     expect(screen.getByAltText(/un sábado en el mercado de madrid/i).className).toContain('object-contain')
+    expect(screen.queryByText(/reproducción generada mediante la síntesis de voz/i)).toBeNull()
     leerView.unmount()
 
     const escucharView = ir('/escuchar')
     expect(escucharView.container.querySelectorAll('img')).toHaveLength(8)
     await u.click(screen.getByRole('button', { name: /presentación personal en un intercambio lingüístico/i }))
     expect(screen.getByAltText(/intercambio lingüístico/i).className).toContain('object-contain')
+    expect(screen.queryByText(/reproducción generada mediante la síntesis de voz/i)).toBeNull()
+    expect(screen.queryByText(/public\/audio\//i)).toBeNull()
     escucharView.unmount()
+  })
+
+  it('Escuchar reproduce diálogos con dos voces es-ES distintas y controles de pausa/reanudar/detener', async () => {
+    const u = userEvent.setup()
+    const vozFem = { name: 'Microsoft Elvira Online (Natural) - Spanish (Spain)', lang: 'es-ES' }
+    const vozMasc = { name: 'Microsoft Alvaro Online (Natural) - Spanish (Spain)', lang: 'es-ES' }
+    const habladas = []
+    let canceladas = 0
+    let enPausa = false
+    let hablando = false
+
+    const origSynthesis = window.speechSynthesis
+    const origUtterance = globalThis.SpeechSynthesisUtterance
+
+    globalThis.SpeechSynthesisUtterance = class {
+      constructor(text) {
+        this.text = text
+        this.lang = 'es-ES'
+        this.rate = 1
+        this.pitch = 1
+        this.voice = null
+        this.onstart = null
+        this.onend = null
+        this.onerror = null
+      }
+    }
+
+    Object.defineProperty(window, 'speechSynthesis', {
+      configurable: true,
+      value: {
+        get speaking() { return hablando },
+        get paused() { return enPausa },
+        onvoiceschanged: null,
+        getVoices: () => [vozFem, vozMasc],
+        speak: (utt) => {
+          hablando = true
+          enPausa = false
+          habladas.push(utt)
+          utt.onstart?.()
+        },
+        pause: () => { enPausa = true },
+        resume: () => { enPausa = false },
+        cancel: () => {
+          canceladas += 1
+          hablando = false
+          enPausa = false
+        },
+      },
+    })
+
+    try {
+      const { unmount } = ir('/escuchar')
+      await u.click(screen.getByRole('button', { name: /presentación personal en un intercambio lingüístico/i }))
+      expect(screen.queryByLabelText('Voz mujer')).toBeNull()
+      expect(screen.queryByLabelText('Voz hombre')).toBeNull()
+      await u.click(screen.getByRole('button', { name: /escuchar diálogo completo/i }))
+
+      expect(habladas).toHaveLength(1)
+      expect(habladas[0].voice).toBe(vozFem)
+      expect(canceladas).toBeGreaterThanOrEqual(1)
+
+      // Pausa y reanudación funcionan
+      await u.click(screen.getByRole('button', { name: /pausar audio/i }))
+      expect(screen.getByRole('button', { name: /reanudar audio/i })).toBeTruthy()
+      await u.click(screen.getByRole('button', { name: /reanudar audio/i }))
+      expect(screen.getByRole('button', { name: /pausar audio/i })).toBeTruthy()
+
+      // Al terminar la primera intervención (Lucía -> vozFem), pasa a Tomás -> vozMasc
+      habladas[0].onend?.()
+      await waitFor(() => expect(habladas).toHaveLength(2))
+      expect(habladas[1].voice).toBe(vozMasc)
+      expect(habladas[1].voice).not.toBe(habladas[0].voice)
+
+      // Detener cancela y evita reproducciones simultáneas
+      await u.click(screen.getByRole('button', { name: /detener/i }))
+      expect(screen.getByRole('button', { name: /escuchar diálogo completo/i })).toBeTruthy()
+      unmount()
+    } finally {
+      if (origSynthesis === undefined) {
+        delete window.speechSynthesis
+      } else {
+        Object.defineProperty(window, 'speechSynthesis', { configurable: true, value: origSynthesis })
+      }
+      globalThis.SpeechSynthesisUtterance = origUtterance
+    }
   })
 
   it('Memory Cards muestra 12 cartas', async () => {
@@ -309,16 +397,14 @@ describe('glosario y resumen', () => {
     expect(screen.getByText('Adjetivo')).toBeTruthy()
   })
 
-  it('Sobre nosotros muestra la ficha completa de la creadora con object-contain', () => {
+  it('Sobre nosotros oculta la sección La creadora del proyecto sin mostrar elementos visibles', () => {
     ir('/sobre-nosotros')
-    expect(screen.getByRole('heading', { name: /la creadora del proyecto/i })).toBeTruthy()
+    expect(screen.getByRole('heading', { level: 1, name: /sobre nosotros/i })).toBeTruthy()
+    expect(screen.queryByRole('heading', { name: /la creadora del proyecto/i })).toBeNull()
+    expect(screen.queryByText('Chaimae Zaki')).toBeNull()
+    expect(screen.queryByAltText(/chaimae zaki/i)).toBeNull()
     expect(screen.queryByRole('heading', { name: /el equipo/i })).toBeNull()
-    expect(screen.queryByText(/equipo del proyecto/i)).toBeNull()
-    expect(screen.getByText('Chaimae Zaki')).toBeTruthy()
-    expect(screen.getByText(/fundadora y desarrolladora de aprende español/i)).toBeTruthy()
-    const img = screen.getByAltText(/chaimae zaki/i)
-    expect(img.className).toContain('object-contain')
-    expect(img.className).not.toContain('object-cover')
+    expect(screen.getByRole('heading', { name: /fuentes y referencias/i })).toBeTruthy()
   })
 
   it('el resumen muestra las 9 clases y el botón de impresión', () => {
